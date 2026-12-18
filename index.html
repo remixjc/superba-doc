@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superba 中文指南 · Codex 线路切换和用量管理</title>
+  <meta name="description" content="用 Superba 切换 Codex 线路和供应商，保留会话，查看用量和费用。了解本地路由、SSH 远程主机和命令行用法，下载 Windows、macOS 或 Linux 预览版。">
+  <link rel="canonical" href="https://remixjc.github.io/superba-doc/">
+  <meta property="og:title" content="Superba · 切换线路，继续对话">
+  <meta property="og:description" content="Codex 桌面端、命令行和 SSH 远程主机的连接管理工具。">
+  <meta property="og:image" content="https://remixjc.github.io/superba-doc/assets/share.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://remixjc.github.io/superba-doc/">
+  <link rel="icon" href="assets/superba-256.png">
+  <script>try { if (localStorage.getItem('theme') === 'night') document.documentElement.dataset.theme = 'night' } catch {}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.72 1.26 3.39.96.1-.75.41-1.26.74-1.55-2.57-.3-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.51-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11.18 11.18 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08.74.81 1.19 1.85 1.19 3.11 0 4.46-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.2A9 9 0 0 1 10.8 3 9.1 9.1 0 1 0 21 13.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.2 1c.2 2.2-2 5.1-4.6 5 .1-2.7 2.1-4.6 4.6-5M21 17c-.6 2-3 6-5 6-1.4 0-2-1-3.9-1-1.6 0-2.7 1-3.9 1C5 23 .2 14 3.8 8.7c2.6-4 6-1.9 8.3-1.2 1.4 0 5.4-3.4 8.5 1-3.9 2.8-2.6 7.2.4 8.5"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/superba-256.png" alt="" width="42" height="42">Superba</a>
+    <nav id="nav" aria-label="站内导航"><a href="#features">功能预览</a><a href="#start">快速上手</a><a href="#faq">常见问题</a></nav>
+    <div class="tools">
+      <a href="https://github.com/krill-lab/superba" aria-label="Superba GitHub 仓库"><svg><use href="#github"/></svg><span>GitHub</span><svg class="mini"><use href="#out"/></svg></a>
+      <button id="theme" aria-label="切换夜间模式"><svg><use href="#moon"/></svg></button>
+      <button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="scenery"></div>
+      <section class="intro">
+        <a class="version" href="https://github.com/krill-lab/superba/releases/tag/v0.1.2-alpha.12"><i></i>v0.1.2-alpha.12 <span>预览版</span><svg class="mini"><use href="#down"/></svg></a>
+        <h1>切换线路，<em>继续对话</em></h1>
+        <p>Superba 是开源的 Codex 连接管理工具。<br>在桌面端、命令行和 SSH 远程主机上，统一管理供应商、模型和用量。</p>
+        <div class="actions">
+          <div class="download">
+            <a id="primary" href="https://github.com/krill-lab/superba/releases/tag/v0.1.2-alpha.12"><svg><use href="#download"/></svg><span>下载 Superba</span></a>
+            <button id="choose" aria-expanded="false" aria-controls="packages" aria-label="选择其他平台" title="选择其他平台"><svg><use href="#down"/></svg></button>
+            <div id="packages" hidden>
+              <strong>选择安装包</strong>
+              <a id="windows" href="https://github.com/krill-lab/superba/releases/download/v0.1.2-alpha.12/superba-0.1.2-alpha.12-windows-x86_64.msi">Windows 10+<small>x64 · MSI</small></a>
+              <a id="macos" href="https://github.com/krill-lab/superba/releases/download/v0.1.2-alpha.12/superba-0.1.2-alpha.12-macos-universal.dmg">macOS 11+<small>通用 · DMG</small></a>
+              <a id="linux" href="https://github.com/krill-lab/superba/releases/download/v0.1.2-alpha.12/superba-0.1.2-alpha.12-linux-x86_64.tar.gz">Linux<small>x86_64 · tar.gz</small></a>
+              <a id="arm" href="https://github.com/krill-lab/superba/releases/download/v0.1.2-alpha.12/superba-0.1.2-alpha.12-linux-aarch64.tar.gz">Linux<small>ARM64 · tar.gz</small></a>
+              <a href="https://github.com/krill-lab/superba/releases">全部版本与校验文件 <svg class="mini"><use href="#out"/></svg></a>
+            </div>
+          </div>
+          <a class="guide" href="#start"><svg><use href="#book"/></svg>快速上手</a>
+        </div>
+      </section>
+      <section id="features" aria-label="功能预览">
+        <button class="frame" aria-label="放大界面截图"><img id="screen" width="1280" height="800" src="assets/overview-dark-zh.png" alt="Superba 概览，展示请求路径、用量和线路延迟" fetchpriority="high"><span><svg><use href="#zoom"/></svg></span></button>
+        <div class="switcher" role="group" aria-label="选择功能">
+          <button data-screen="overview" aria-pressed="true">概览</button>
+          <button data-screen="providers" aria-pressed="false">供应商</button>
+          <button data-screen="models" aria-pressed="false">模型</button>
+          <button data-screen="router" aria-pressed="false">本地路由</button>
+          <button data-screen="usage" aria-pressed="false">用量统计</button>
+          <button data-screen="hosts" aria-pressed="false">远程主机</button>
+        </div>
+        <p id="caption" aria-live="polite">查看当前请求经过哪条线路、使用哪个模型，对比延迟后直接切换。</p>
+      </section>
+    </div>
+    <section class="content" id="start">
+      <h2>快速上手</h2>
+      <div class="steps">
+        <article><b>01</b><h3>安装 Superba</h3><p>Windows 运行 MSI，macOS 将应用拖入「应用程序」。Linux 解压对应架构的安装包，将三个程序放在同一目录。</p><a id="open-download" href="https://github.com/krill-lab/superba/releases">选择安装包 ↑</a></article>
+        <article><b>02</b><h3>添加供应商</h3><p>打开 Superba，向导会检测本机的 Codex。选择 Krill 或添加兼容 OpenAI Responses API 的站点，填入 API Key，测试线路。</p><a href="https://github.com/krill-lab/superba/blob/main/README.zh-CN.md">查看中文指南 ↗</a></article>
+        <article><b>03</b><h3>预览并切换</h3><p>检查即将更改的配置，确认后切换。首次接管已打开的桌面应用可能需要重启。之后用命令面板搜索线路名即可切换。</p><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd></article>
+      </div>
+      <div class="cli"><div><h3>在终端检查连接</h3><p>安装并配置好 spb 后，新开终端，查看当前生效的配置。</p></div>
+        <div class="command"><code>spb status</code><button id="copy-btn" aria-label="复制命令"><svg><use href="#copy"/></svg></button><span role="status"></span></div>
+      </div>
+    </section>
+    <section class="content" id="faq">
+      <h2>常见问题</h2>
+      <div>
+        <details><summary>换线路时，正在进行的对话会怎样？</summary><p>通过 Superba 启动桌面应用后，日常换线只需重启内部 Codex 核心，窗口与当前对话会保留。为避免丢失正在生成的回答，建议等本轮结束再切换。更换部分认证方式会重启整个应用。</p></details>
+        <details><summary>必须使用 Krill 吗？</summary><p>可以添加其他兼容 OpenAI Responses API 的站点，也可以切回个人 ChatGPT 官方登录。使用第三方站点前，请确认你信任该服务商并了解它的计费方式。</p></details>
+        <details><summary>不开本地路由，也能看用量吗？</summary><p>可以。Superba 可以从 Codex 会话记录中读取用量数字。本地路由默认关闭，开启后还能查看实际应答线路、首字延迟和生成速度。ChatGPT 官方登录和 SSH 远程主机始终直连。</p></details>
+        <details><summary>切换失败或想恢复原配置怎么办？</summary><p>预览期间不会写入文件，倒计时内按 Esc 可以取消。切换后若校验失败，Superba 会自动回滚。你也可以主动还原原始配置，或回到此前的某次切换。</p></details>
+        <details><summary>终端和编辑器为什么还在用旧线路？</summary><p>Codex 在启动时读取配置。在终端运行 <code>spb status</code> 查看仍在使用旧配置的进程。等当前任务结束后，终端可以用 <code>codex resume --last</code> 重新打开会话，编辑器可按提示重启扩展宿主。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="content"><div><a class="brand" href="#top"><img src="assets/superba-256.png" alt="" width="32" height="32">Superba</a><p>社区中文指南 · 界面截图来自上游项目，使用模拟数据。<br>Superba 为独立项目，与 OpenAI 无关联。</p></div><div class="footlinks"><a href="https://github.com/krill-lab/superba">项目源码 ↗</a><a href="https://github.com/krill-lab/superba/releases">更新日志 ↗</a><a href="https://github.com/remixjc/superba-doc">本站仓库 ↗</a></div></footer>
+  <dialog aria-label="界面大图"><button aria-label="关闭大图">×</button><img alt=""></dialog>
+</body>
+</html>
