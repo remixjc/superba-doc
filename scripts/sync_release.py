@@ -1,4 +1,5 @@
 """Refresh the static download links from the newest public Superba release."""
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -65,11 +66,17 @@ def render(html, releases):
     return replace_once(html, r'<a id="primary" href="[^"]+"', f'<a id="primary" href="{page}"')
 
 
+def sync(html, releases, now=None):
+    updated = render(html, releases)
+    beijing = timezone(timedelta(hours=8))
+    checked = (now or datetime.now(timezone.utc)).astimezone(beijing)
+    return replace_once(updated, r'<time id="synced"[^>]*>[^<]*</time>',
+                        f'<time id="synced" datetime="{checked.isoformat(timespec="seconds")}">'
+                        f'同步于 {checked.month}月{checked.day}日 {checked:%H:%M}（北京时间）</time>')
+
+
 if __name__ == "__main__":
     original = INDEX.read_text(encoding="utf-8")
-    updated = render(original, fetch_releases())
-    if original == updated:
-        print("Superba downloads are up to date.")
-    else:
-        INDEX.write_text(updated, encoding="utf-8")
-        print("Updated the version badge and all four package links.")
+    updated = sync(original, fetch_releases())
+    INDEX.write_text(updated, encoding="utf-8")
+    print("Verified Superba packages and refreshed the sync time.")

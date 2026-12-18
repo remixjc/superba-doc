@@ -1,5 +1,6 @@
+from datetime import datetime, timezone
 import unittest
-from sync_release import BASE, INDEX, PACKAGES, render
+from sync_release import BASE, INDEX, PACKAGES, render, sync
 
 
 def fixture(version, date, preview=False):
@@ -26,6 +27,15 @@ class SyncTests(unittest.TestCase):
             self.assertIn(asset["browser_download_url"], updated)
         self.assertEqual(updated.count(BASE + "/tag/v1.1.0-alpha.1"), 2)
         self.assertEqual(render(updated, releases), updated)
+
+    def test_same_release_refreshes_beijing_time_across_midnight(self):
+        first = sync(self.html, [self.preview], datetime(2026, 12, 31, 15, 47, tzinfo=timezone.utc))
+        second = sync(first, [self.preview], datetime(2026, 12, 31, 16, 17, tzinfo=timezone.utc))
+        self.assertIn("同步于 12月31日 23:47", first)
+        self.assertIn('datetime="2027-01-01T00:17:00+08:00"', second)
+        self.assertIn("同步于 1月1日 00:17（北京时间）", second)
+        self.assertEqual(second.count("同步于"), 1)
+        self.assertIn('data-published="2099-01-02T12:00:00Z"', second)
 
     def test_stable_label_and_no_downgrade(self):
         self.assertIn("v1.0.0 <span>正式版", render(self.html, [self.stable]))

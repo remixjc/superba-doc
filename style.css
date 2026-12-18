@@ -24,7 +24,9 @@ nav{position:absolute;left:50%;transform:translateX(-50%);gap:40px;white-space:n
 .hero{position:relative;isolation:isolate;text-align:center;padding-bottom:66px;background:var(--hero)}
 .scenery{position:absolute;z-index:-1;inset:0 0 auto;height:clamp(780px,57vw,990px);background:var(--sky) center top/100% 100% no-repeat;image-rendering:pixelated}
 .intro{padding:clamp(38px,4vw,80px) 16px 0}
-.version{margin:auto;width:max-content;gap:8px;font-size:13px;font-weight:600;padding:5px 10px 5px 14px;line-height:20px;border-radius:30px;background:var(--glass);border:1px solid var(--line)}
+.release-info{display:flex;align-items:center;justify-content:center;gap:14px}
+#synced{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+.version{width:max-content;gap:8px;font-size:13px;font-weight:600;padding:5px 10px 5px 14px;line-height:20px;border-radius:30px;background:var(--glass);border:1px solid var(--line)}
 .version i{background:#ff6958;height:7px;width:7px;border-radius:50%;box-shadow:0 0 0 4px #ff69581a;margin-right:3px}
 .version span{font-weight:500;color:var(--sub);font-size:12px}
 .version svg{transform:rotate(-90deg)}
@@ -109,9 +111,11 @@ footer.content p{font-size:13px}
   #menu,nav.open{display:flex}
   nav.open{top:100%;background:var(--panel);box-shadow:0 12px 30px #12112124;width:100%;border-radius:16px;padding:10px;gap:0;flex-direction:column}
   nav a{padding:12px;width:100%;text-align:center}
-  .intro{padding:36px 10px 0}
+  .intro{padding:22px 10px 0}
+  .release-info{flex-direction:column;gap:6px}
+  #synced{font-size:12px}
   .version{font-size:12px;padding-block:3px}
-  h1{font-size:clamp(31px,9.4vw,58px);margin:23px 0 16px}
+  h1{font-size:clamp(31px,9.4vw,58px);margin:12px 0 16px}
   .intro p{max-width:380px;font-size:15px;line-height:1.8;margin:auto;padding:0 10px}
   .intro p br{display:block}
   .actions{gap:10px;font-size:14px;margin:25px 0 76px}
