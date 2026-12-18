@@ -14,9 +14,19 @@
 
 GitHub Pages 从 `main` 分支根目录发布。修改内容后提交并推送即可更新。
 
-- `index.html` 包含文案及指向上游 GitHub Releases 的下载链接。当前推荐版本为 `v0.1.2-alpha.12`。更新时请核对发布包名称，替换页面中的版本号与对应链接，同时更新本说明。
+- `index.html` 包含文案和指向上游 GitHub Releases 的下载链接，版本信息由工作流维护。
 - `style.css` 包含响应式布局和日夜主题。访客的主题选择保存在浏览器本地。
 - `site.js` 负责平台推荐、截图预览、移动导航及命令复制。站点无需后端，不收集密钥或会话内容。
+
+## 自动同步版本
+
+[Sync Superba release](https://github.com/remixjc/superba-doc/actions/workflows/sync-release.yml) 计划在每小时第 17、47 分钟检查上游的公开发布，也可在 Actions 页面点击 **Run workflow** 立即执行。GitHub 调度和 Pages 发布可能有延迟。
+
+脚本按发布时间选择最近的非草稿版本，包含预览版。核对 Windows x64、macOS 通用版、Linux x86_64 和 Linux ARM64 四个安装包的文件名、上传状态、非零大小和 GitHub 下载地址。检查通过后，同时更新版本号、发布类型、版本详情链接和下载地址。无变化时不提交。脚本只读取发布元数据，不下载或执行安装包。
+
+如果上游尚未传完文件、接口失败或安装包命名有变化，网站保留已有下载链接。下一次定时任务会重试。持续失败时请在 Actions 中查看日志，必要时修改 `scripts/sync_release.py` 的文件名规则。若公开仓库连续 60 天没有活动，GitHub 可能暂停定时工作流，可在 Actions 中重新启用。
+
+本地运行测试用 `python -B -m unittest discover -s scripts`。执行 `python scripts/sync_release.py` 可将上游版本同步到工作区的 `index.html`。
 
 ## 素材
 

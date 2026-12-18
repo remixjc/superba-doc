@@ -1,0 +1,47 @@
+name: Sync Superba release
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-superba-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the release selector
+        run: python3 -B -m unittest discover -s scripts
+      - name: Check published packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_release.py
+      - name: Commit only changed download links
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add index.html
+            git commit -m "Sync Superba release and downloads"
+            git push origin HEAD:main
+          fi
+      # A push made with GITHUB_TOKEN does not start a Pages build by itself.
+      - name: Publish pending changes on Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + ":" + .status')
+          case "$latest" in
+            "$(git rev-parse HEAD):built"|"$(git rev-parse HEAD):building") echo "No new build needed" ;;
+            *) gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" ;;
+          esac
